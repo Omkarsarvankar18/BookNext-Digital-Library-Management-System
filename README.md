@@ -49,26 +49,28 @@ The application provides separate access for administrators and users, with secu
 BookNext follows a client-server architecture.
 
 ```text
-          USER / ADMIN
-                |
-                v
-       HTML, CSS, JavaScript
-                |
-                v
-          REST APIs
-                |
-                v
-       Spring Boot Backend
-                |
-        Spring Security
-                |
-          JWT Authentication
-                |
-                v
+             USER / ADMIN
+                  |
+                  v
+        HTML, CSS, JavaScript
+                  |
+                  v
+              REST APIs
+                  |
+                  v
+         Spring Boot Backend
+                  |
+                  v
+          Spring Security
+                  |
+                  v
+        JWT Authentication
+                  |
+                  v
           Spring Data JPA
-                |
-                v
-             MySQL
+                  |
+                  v
+                MySQL
 ```
 
 ## 📂 Project Modules
@@ -100,18 +102,20 @@ BookNext follows a client-server architecture.
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Omkarsarvankar18/BookNext-Digital-Library-Management-System.git
 ```
 
 ### 2. Backend Setup
 
 1. Open the backend project in Eclipse or your preferred Java IDE.
 2. Configure your MySQL database.
-3. Update the database credentials in `application.properties`.
-4. Configure your JWT secret.
+3. Set the required database environment variables:
+   - `DB_USERNAME`
+   - `DB_PASSWORD`
+4. Configure the `JWT_SECRET` environment variable.
 5. Run the Spring Boot application.
 
-Backend URL:
+**Backend URL:**
 
 ```text
 http://localhost:8080
@@ -124,7 +128,7 @@ http://localhost:8080
 3. Make sure the backend is running.
 4. Open the project using VS Code Live Server.
 
-Frontend URL:
+**Frontend URL:**
 
 ```text
 http://127.0.0.1:5500
@@ -139,19 +143,22 @@ http://127.0.0.1:5500
 - Authenticated requests using Bearer tokens.
 
 ## 📸 Application Screenshots
-## Screenshots
 
 ### Homepage
-![Homepage](./screenshots/homepage.png)
+
+![BookNext Homepage](./screenshots/homepage.png)
 
 ### User Dashboard
-![User Dashboard](./screenshots/user-dashboard.png)
+
+![BookNext User Dashboard](./screenshots/user-dashboard.png)
 
 ### Explore Books
-![Explore Books](./screenshots/explore-books.png)
+
+![BookNext Explore Books](./screenshots/explore-books.png)
 
 ### Admin Dashboard
-![Admin Dashboard](./screenshots/admin-dashboard.png)
+
+![BookNext Admin Dashboard](./screenshots/admin-dashboard.png)
 
 ## 🎯 Project Objective
 
@@ -161,8 +168,8 @@ The main objective of BookNext is to digitize traditional library operations by 
 
 **Omkar Sarvankar**
 
-- GitHub: [Your GitHub Profile](YOUR_GITHUB_PROFILE_URL)
-- LinkedIn: [Your LinkedIn Profile](YOUR_LINKEDIN_PROFILE_URL)
+- GitHub: [Omkarsarvankar18](https://github.com/Omkarsarvankar18)
+- LinkedIn: [LinkedIn Profile](YOUR_LINKEDIN_PROFILE_URL)
 
 ---
 
