@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | BookNext</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/manage-users.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="../index.html" class="admin-brand">
+            <i class="fa-solid fa-book-open"></i>
+            <span>BookNext</span>
+        </a>
+
+        <div class="sidebar-section-label">ADMIN PANEL</div>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="manage-books.html">
+                <i class="fa-solid fa-book"></i>
+                <span>Manage Books</span>
+            </a>
+
+            <a href="manage-users.html" class="active">
+                <i class="fa-solid fa-users"></i>
+                <span>Manage Users</span>
+            </a>
+
+            <a href="manage-issues.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manage Issues</span>
+            </a>
+
+            <a href="manage-categories.html">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-user">
+                <div class="admin-avatar" id="adminAvatar">A</div>
+
+                <div class="admin-user-details">
+                    <strong id="adminName">Administrator</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button id="logoutButton" class="admin-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <div>
+                <div class="admin-eyebrow">USER MANAGEMENT</div>
+                <h1>Manage Users</h1>
+                <p class="header-description">
+                    View and manage registered library members.
+                </p>
+            </div>
+
+            <div class="admin-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="currentDate"></span>
+            </div>
+        </header>
+
+        <!-- WELCOME BANNER -->
+        <section class="users-banner">
+            <div>
+                <span class="users-banner-label">BOOKNEXT ADMINISTRATION</span>
+                <h2>Manage Your Library Community</h2>
+                <p>
+                    Keep track of registered members and administrator accounts
+                    from one place.
+                </p>
+            </div>
+
+            <div class="users-banner-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="user-stats">
+
+            <div class="user-stat-card">
+                <div class="user-stat-top">
+                    <div class="user-stat-icon total-users-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span>TOTAL USERS</span>
+                </div>
+                <h3 id="totalUsers">0</h3>
+                <p>Registered accounts</p>
+            </div>
+
+            <div class="user-stat-card">
+                <div class="user-stat-top">
+                    <div class="user-stat-icon admin-users-icon">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <span>ADMINISTRATORS</span>
+                </div>
+                <h3 id="totalAdmins">0</h3>
+                <p>Admin accounts</p>
+            </div>
+
+            <div class="user-stat-card">
+                <div class="user-stat-top">
+                    <div class="user-stat-icon customer-users-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span>CUSTOMERS</span>
+                </div>
+                <h3 id="totalCustomers">0</h3>
+                <p>Regular member accounts</p>
+            </div>
+
+        </section>
+
+        <!-- USERS TABLE -->
+        <section class="users-section">
+
+            <div class="users-section-heading">
+                <div>
+                    <h2>Registered Members</h2>
+                    <p>Browse and view all library accounts.</p>
+                </div>
+
+                <button class="users-refresh-button" id="refreshUsers">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="users-toolbar">
+
+                <div class="users-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="searchUsers"
+                        placeholder="Search by name, email or ID..."
+                    >
+                </div>
+
+                <select id="roleFilter">
+                    <option value="ALL">All Roles</option>
+                    <option value="ADMIN">Administrators</option>
+                    <option value="USER">Customers</option>
+                </select>
+
+            </div>
+
+            <div class="users-table-wrapper">
+
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>USER</th>
+                            <th>USER ID</th>
+                            <th>EMAIL ADDRESS</th>
+                            <th>ROLE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="5" class="table-message">
+                                Loading users...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div id="usersMobileList" class="users-mobile-list"></div>
+
+            <div class="users-footer">
+                <span id="usersCount">Showing 0 users</span>
+                <span>BookNext User Management</span>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            <span>© 2026 BookNext Library Management System</span>
+            <span>Admin Panel</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- USER DETAILS MODAL -->
+<div class="user-modal-overlay" id="userModal">
+    <div class="user-modal">
+
+        <div class="user-modal-header">
+            <div>
+                <span>MEMBER INFORMATION</span>
+                <h2>User Details</h2>
+            </div>
+
+            <button type="button" id="closeUserModal" class="close-user-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="user-modal-profile">
+            <div class="user-modal-avatar" id="detailAvatar">U</div>
+            <div>
+                <h3 id="detailName">User Name</h3>
+                <span id="detailRole">USER</span>
+            </div>
+        </div>
+
+        <div class="user-detail-list">
+            <div class="user-detail-row">
+                <span>User ID</span>
+                <strong id="detailId">-</strong>
+            </div>
+
+            <div class="user-detail-row">
+                <span>Full Name</span>
+                <strong id="detailFullName">-</strong>
+            </div>
+
+            <div class="user-detail-row">
+                <span>Email Address</span>
+                <strong id="detailEmail">-</strong>
+            </div>
+
+            <div class="user-detail-row">
+                <span>Account Role</span>
+                <strong id="detailRoleText">-</strong>
+            </div>
+        </div>
+
+        <button type="button" id="doneUserModal" class="done-user-button">
+            Close
+        </button>
+
+    </div>
+</div>
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script src="../js/config/api.js"></script>
+<script src="../js/admin/manage-users.js"></script>
+
+</body>
+</html>

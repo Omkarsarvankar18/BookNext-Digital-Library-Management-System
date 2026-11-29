@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories | BookNext</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/manage-categories.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="../index.html" class="admin-brand">
+            <i class="fa-solid fa-book-open"></i>
+            <span>BookNext</span>
+        </a>
+
+        <div class="sidebar-section-label">ADMIN PANEL</div>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="manage-books.html">
+                <i class="fa-solid fa-book"></i>
+                <span>Manage Books</span>
+            </a>
+
+            <a href="manage-users.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Manage Users</span>
+            </a>
+
+            <a href="manage-issues.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manage Issues</span>
+            </a>
+
+            <a href="manage-categories.html" class="active">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-user">
+                <div class="admin-avatar" id="adminAvatar">A</div>
+
+                <div class="admin-user-details">
+                    <strong id="adminName">Administrator</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button id="logoutButton" class="admin-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <div>
+                <div class="admin-eyebrow">LIBRARY ORGANIZATION</div>
+                <h1>Manage Categories</h1>
+                <p class="header-description">
+                    Organize and explore books by their categories.
+                </p>
+            </div>
+
+            <div class="admin-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span id="currentDate"></span>
+            </div>
+        </header>
+
+        <!-- BANNER -->
+        <section class="category-banner">
+            <div>
+                <span class="category-banner-label">BOOKNEXT COLLECTION</span>
+                <h2>Every Book Has Its Place</h2>
+                <p>
+                    Explore your library collection through its different
+                    categories and discover how your books are organized.
+                </p>
+            </div>
+
+            <div class="category-banner-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="category-stats">
+
+            <div class="category-stat-card">
+                <div class="category-stat-top">
+                    <div class="category-stat-icon categories-total-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span>TOTAL CATEGORIES</span>
+                </div>
+                <h3 id="totalCategories">0</h3>
+                <p>Unique book categories</p>
+            </div>
+
+            <div class="category-stat-card">
+                <div class="category-stat-top">
+                    <div class="category-stat-icon categories-books-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <span>TOTAL BOOKS</span>
+                </div>
+                <h3 id="totalCategoryBooks">0</h3>
+                <p>Books in your collection</p>
+            </div>
+
+            <div class="category-stat-card">
+                <div class="category-stat-top">
+                    <div class="category-stat-icon categories-available-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span>AVAILABLE BOOKS</span>
+                </div>
+                <h3 id="totalAvailableBooks">0</h3>
+                <p>Books available to issue</p>
+            </div>
+
+        </section>
+
+        <!-- CATEGORY LIST -->
+        <section class="category-section">
+
+            <div class="category-section-heading">
+                <div>
+                    <h2>Library Categories</h2>
+                    <p>Categories are automatically collected from your books.</p>
+                </div>
+
+                <button id="refreshCategories" class="category-refresh-button">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="category-toolbar">
+
+                <div class="category-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="searchCategories"
+                        placeholder="Search categories..."
+                    >
+                </div>
+
+                <select id="categoryFilter">
+                    <option value="ALL">All Categories</option>
+                    <option value="AVAILABLE">With Available Books</option>
+                    <option value="UNAVAILABLE">No Available Books</option>
+                </select>
+
+            </div>
+
+            <div id="categoryGrid" class="category-grid">
+                <div class="category-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    Loading categories...
+                </div>
+            </div>
+
+            <div class="category-footer">
+                <span id="categoryCount">Showing 0 categories</span>
+                <span>BookNext Category Management</span>
+            </div>
+
+        </section>
+
+        <!-- INFORMATION -->
+        <section class="category-info">
+            <div class="category-info-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <div>
+                <h3>How to add a new category?</h3>
+                <p>
+                    Open Manage Books and add a book with the new category name.
+                    BookNext will automatically recognize that category here.
+                </p>
+
+                <a href="manage-books.html">
+                    Go to Manage Books
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            <span>© 2026 BookNext Library Management System</span>
+            <span>Admin Panel</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- CATEGORY BOOKS MODAL -->
+<div class="category-modal-overlay" id="categoryModal">
+
+    <div class="category-modal">
+
+        <div class="category-modal-header">
+            <div>
+                <span>CATEGORY COLLECTION</span>
+                <h2 id="modalCategoryName">Category</h2>
+            </div>
+
+            <button id="closeCategoryModal" class="close-category-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="modal-category-summary">
+            <span id="modalBookCount">0 books</span>
+        </div>
+
+        <div id="modalBookList" class="modal-book-list"></div>
+
+        <button id="doneCategoryModal" class="done-category-button">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<div class="admin-toast" id="adminToast"></div>
+
+<script src="../js/config/api.js"></script>
+<script src="../js/admin/manage-categories.js"></script>
+
+</body>
+</html>

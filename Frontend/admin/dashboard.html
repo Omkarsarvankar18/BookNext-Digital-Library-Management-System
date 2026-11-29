@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | BookNext</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="admin-sidebar">
+
+        <a href="../index.html" class="admin-brand">
+            <i class="fa-solid fa-book-open"></i>
+            <span>BookNext</span>
+        </a>
+
+        <div class="sidebar-section-label">MAIN MENU</div>
+
+        <nav class="admin-nav">
+
+            <a href="dashboard.html" class="active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="manage-books.html">
+                <i class="fa-solid fa-book"></i>
+                Manage Books
+            </a>
+
+            <a href="manage-users.html">
+                <i class="fa-solid fa-users"></i>
+                Manage Users
+            </a>
+
+            <a href="manage-issues.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                Manage Issues
+            </a>
+
+            <a href="manage-categories.html">
+                <i class="fa-solid fa-layer-group"></i>
+                Categories
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-user">
+                <div class="admin-avatar" id="adminAvatar">A</div>
+
+                <div class="admin-user-details">
+                    <strong id="adminName">Administrator</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button class="admin-logout" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="admin-main">
+
+        <!-- HEADER -->
+
+        <header class="admin-header">
+
+            <div>
+                <p class="admin-eyebrow">LIBRARY MANAGEMENT</p>
+                <h1>Admin Dashboard</h1>
+                <p class="header-description">
+                    Monitor and manage your BookNext library.
+                </p>
+            </div>
+
+            <div class="header-right">
+                <div class="admin-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-banner">
+
+            <div>
+                <span class="welcome-label">WELCOME BACK</span>
+
+                <h2>Hello, <span id="welcomeName">Admin</span>!</h2>
+
+                <p>
+                    Here's what's happening in your library today.
+                    Manage books and keep track of issue records.
+                </p>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Library Overview</h2>
+                    <p>Your library statistics at a glance.</p>
+                </div>
+
+                <button class="refresh-button" id="refreshButton">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refresh
+                </button>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon books-icon">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <span class="stat-label">BOOK COLLECTION</span>
+                    </div>
+
+                    <h3 id="totalBooks">—</h3>
+                    <p>Total Books</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon available-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <span class="stat-label">IN STOCK</span>
+                    </div>
+
+                    <h3 id="availableBooks">—</h3>
+                    <p>Available Copies</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon issues-icon">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <span class="stat-label">ISSUE RECORDS</span>
+                    </div>
+
+                    <h3 id="totalIssues">—</h3>
+                    <p>Total Issues</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon active-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <span class="stat-label">CURRENTLY ISSUED</span>
+                    </div>
+
+                    <h3 id="activeIssues">—</h3>
+                    <p>Active Issues</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon returned-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="stat-label">COMPLETED</span>
+                    </div>
+
+                    <h3 id="returnedIssues">—</h3>
+                    <p>Returned Issues</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon category-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <span class="stat-label">BOOK CATEGORIES</span>
+                    </div>
+
+                    <h3 id="totalCategories">—</h3>
+                    <p>Unique Categories</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+<!-- LIBRARY ANALYTICS -->
+
+<section class="dashboard-section analytics-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Library Analytics</h2>
+            <p>Understand borrowing trends and library performance.</p>
+        </div>
+        <span class="analytics-live-label">
+            <i class="fa-solid fa-chart-line"></i> Live Statistics
+        </span>
+    </div>
+
+    <!-- ANALYTICS HIGHLIGHTS -->
+
+    <div class="analytics-summary-grid">
+
+        <div class="analytics-summary-card">
+            <span>MOST ISSUED BOOK</span>
+            <h3 id="mostIssuedBook">No issues yet</h3>
+            <p id="mostIssuedCount">0 issue records</p>
+        </div>
+
+        <div class="analytics-summary-card">
+            <span>BUSIEST MONTH</span>
+            <h3 id="busiestMonth">No activity yet</h3>
+            <p id="busiestMonthCount">0 books issued</p>
+        </div>
+
+        <div class="analytics-summary-card">
+            <span>TOTAL ISSUE ACTIVITY</span>
+            <h3 id="analyticsTotalIssues">0</h3>
+            <p>Total issue records</p>
+        </div>
+
+    </div>
+
+    <!-- MONTHLY TREND -->
+
+    <div class="analytics-chart-grid">
+
+        <div class="analytics-panel analytics-wide">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h3>Monthly Issue Trends</h3>
+                    <p>Number of books issued month by month.</p>
+                </div>
+            </div>
+
+            <div class="analytics-chart-container">
+                <canvas id="monthlyIssuesChart"></canvas>
+                <div class="analytics-empty" id="monthlyIssuesEmpty">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <strong>No issue activity yet</strong>
+                    <span>Monthly trends will appear after the first book is issued.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- POPULAR BOOKS -->
+
+        <div class="analytics-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h3>Most Popular Books</h3>
+                    <p>Books with the highest issue count.</p>
+                </div>
+            </div>
+
+            <div class="analytics-chart-container">
+                <canvas id="popularBooksChart"></canvas>
+                <div class="analytics-empty" id="popularBooksEmpty">
+                    <i class="fa-solid fa-book-open"></i>
+                    <strong>No popular books yet</strong>
+                    <span>Book popularity will be calculated from issue records.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY DISTRIBUTION -->
+
+        <div class="analytics-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <h3>Category Distribution</h3>
+                    <p>Books available across categories.</p>
+                </div>
+            </div>
+
+            <div class="analytics-chart-container">
+                <canvas id="categoryDistributionChart"></canvas>
+                <div class="analytics-empty" id="categoryDistributionEmpty">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <strong>No categories available</strong>
+                    <span>Add books to see category distribution.</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- MANAGEMENT SHORTCUTS -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Management</h2>
+                    <p>Access important library operations.</p>
+                </div>
+            </div>
+
+
+            <div class="management-grid">
+
+                <a href="manage-books.html" class="management-card">
+                    <div class="management-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+
+                    <div>
+                        <h3>Manage Books</h3>
+                        <p>Add, update and remove books.</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right management-arrow"></i>
+                </a>
+
+
+                <a href="manage-users.html" class="management-card">
+                    <div class="management-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+                        <h3>Manage Users</h3>
+                        <p>View registered library members.</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right management-arrow"></i>
+                </a>
+
+
+                <a href="manage-issues.html" class="management-card">
+                    <div class="management-icon">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+
+                    <div>
+                        <h3>Manage Issues</h3>
+                        <p>Track and manage book issues.</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right management-arrow"></i>
+                </a>
+
+
+                <a href="manage-categories.html" class="management-card">
+                    <div class="management-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <h3>Categories</h3>
+                        <p>Explore your book categories.</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right management-arrow"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT BOOKS AND ISSUES -->
+
+        <section class="dashboard-section recent-section">
+
+            <div class="recent-grid">
+
+                <!-- RECENT BOOKS -->
+
+                <div class="recent-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recently Added Books</h2>
+                            <p>Latest books in your collection.</p>
+                        </div>
+
+                        <a href="manage-books.html">View All</a>
+                    </div>
+
+                    <div id="recentBooksList" class="recent-list">
+                        <div class="loading-message">Loading books...</div>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT ISSUES -->
+
+                <div class="recent-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Issues</h2>
+                            <p>Latest library issue records.</p>
+                        </div>
+
+                        <a href="manage-issues.html">View All</a>
+                    </div>
+
+                    <div id="recentIssuesList" class="recent-list">
+                        <div class="loading-message">Loading issues...</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="admin-footer">
+            <p>© 2026 BookNext. Library Management System.</p>
+            <span>Made for readers, powered by technology.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div id="adminToast" class="admin-toast"></div>
+
+<script src="../js/config/api.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="../js/admin/dashboard.js"></script>
+<script src="../js/admin/analytics.js"></script>
+
+</body>
+</html>

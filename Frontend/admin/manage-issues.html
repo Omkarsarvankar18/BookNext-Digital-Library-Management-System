@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Issues | BookNext</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/manage-issues.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+
+<aside class="admin-sidebar">
+    <a href="../index.html" class="admin-brand">
+        <i class="fa-solid fa-book-open"></i>
+        <span>BookNext</span>
+    </a>
+
+    <div class="sidebar-section-label">ADMIN PANEL</div>
+
+    <nav class="admin-nav">
+        <a href="dashboard.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="manage-books.html" class="active">
+            <i class="fa-solid fa-book"></i>
+            <span>Manage Books</span>
+        </a>
+
+        <a href="manage-users.html">
+            <i class="fa-solid fa-users"></i>
+            <span>Manage Users</span>
+        </a>
+
+        <a href="manage-issues.html" class="active">
+    <i class="fa-solid fa-book-bookmark"></i>
+    <span>Manage Issues</span>
+</a>
+
+        <a href="manage-categories.html">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="admin-user">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-user-details">
+                <strong id="adminName">Administrator</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+        <button id="logoutButton" class="admin-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </button>
+    </div>
+</aside>
+
+   
+            
+           
+
+    <main class="admin-main">
+
+        <!-- Header -->
+        <header class="issues-header">
+            <div>
+                <p class="admin-eyebrow">LIBRARY OPERATIONS</p>
+                <h1>Manage Issues</h1>
+                <p>Monitor borrowing records and manage book returns.</p>
+            </div>
+
+            <button class="issue-book-button" id="openIssueModal">
+                <i class="fa-solid fa-plus"></i>
+                Issue a Book
+            </button>
+        </header>
+
+        <!-- Statistics -->
+        <section class="issue-stats">
+
+            <div class="issue-stat-card">
+                <div class="issue-stat-icon green">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <div>
+                    <span>Total Issues</span>
+                    <h2 id="totalIssues">0</h2>
+                </div>
+            </div>
+
+            <div class="issue-stat-card">
+                <div class="issue-stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <span>Active Issues</span>
+                    <h2 id="activeIssues">0</h2>
+                </div>
+            </div>
+
+            <div class="issue-stat-card">
+                <div class="issue-stat-icon blue">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <span>Returned Books</span>
+                    <h2 id="returnedIssues">0</h2>
+                </div>
+            </div>
+
+            <div class="issue-stat-card">
+                <div class="issue-stat-icon red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <span>Overdue Issues</span>
+                    <h2 id="overdueIssues">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Issues Table -->
+        <section class="issues-container">
+
+            <div class="issues-toolbar">
+                <div>
+                    <h2>Borrowing Records</h2>
+                    <p>View and manage all library transactions.</p>
+                </div>
+
+                <div class="issues-filters">
+
+                    <div class="issues-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="issueSearch"
+                               placeholder="Search book or member...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="ACTIVE">Active</option>
+                        <option value="RETURNED">Returned</option>
+                        <option value="OVERDUE">Overdue</option>
+                    </select>
+
+                    <button id="refreshIssues" class="refresh-issues-button"
+                            title="Refresh records">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="issues-table-wrapper">
+                <table class="issues-table">
+                    <thead>
+                        <tr>
+                            <th>BOOK</th>
+                            <th>MEMBER</th>
+                            <th>ISSUE DATE</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="issuesTableBody">
+                        <tr>
+                            <td colspan="6" class="issues-message">
+                                Loading issue records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="issues-mobile-list" id="issuesMobileList"></div>
+
+            <div class="issues-footer">
+                <span id="issuesCount">Showing 0 records</span>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Issue Book Modal -->
+<div class="issue-modal-overlay" id="issueModal">
+
+    <div class="issue-modal">
+
+        <div class="issue-modal-heading">
+            <div>
+                <p>LIBRARY TRANSACTION</p>
+                <h2>Issue a Book</h2>
+            </div>
+
+            <button type="button" class="close-issue-modal" id="closeIssueModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="issueForm">
+
+            <div class="issue-form-group">
+                <label for="issueUserId">Member User ID *</label>
+                <input type="number" id="issueUserId" min="1" required
+                       placeholder="Enter registered user's ID">
+            </div>
+
+            <div class="issue-form-group">
+                <label for="issueBookId">Book ID *</label>
+                <input type="number" id="issueBookId" min="1" required
+                       placeholder="Enter book ID">
+            </div>
+
+            <div class="issue-form-note">
+                <i class="fa-solid fa-circle-info"></i>
+                Enter the existing member ID and book ID from your database.
+            </div>
+
+            <div class="issue-modal-actions">
+                <button type="button" class="issue-cancel-button" id="cancelIssue">
+                    Cancel
+                </button>
+
+                <button type="submit" class="issue-submit-button" id="submitIssue">
+                    <i class="fa-solid fa-book"></i>
+                    Confirm Issue
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="admin-toast" id="issuesToast"></div>
+
+<script src="../js/config/api.js"></script>
+<script src="../js/admin/manage-issues.js"></script>
+
+</body>
+</html>

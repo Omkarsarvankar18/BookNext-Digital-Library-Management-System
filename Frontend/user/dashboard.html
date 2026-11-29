@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Dashboard | BookNext</title>
+
+    <link rel="stylesheet" href="../css/user.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="../index.html" class="brand">
+            Book<span>Next</span>.
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="books.html" class="nav-link">
+                <span>▤</span> Explore Books
+            </a>
+
+            <a href="my-issues.html" class="nav-link">
+                <span>▣</span> My Issues
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                <span>◉</span> My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>✦</span>
+                <p>Keep reading. Keep growing.</p>
+            </div>
+
+            <button class="logout-button" onclick="logout()">
+                ↪ Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div>
+                <p class="topbar-label">BOOKNEXT LIBRARY</p>
+                <h2>My Dashboard</h2>
+            </div>
+
+            <div class="topbar-user">
+                <div class="user-avatar" id="userAvatar">U</div>
+
+                <div class="user-details">
+                    <strong id="topUserName">Reader</strong>
+                    <span>Member</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+                <span class="eyebrow">YOUR READING SPACE</span>
+
+                <h1>Welcome back, <span id="welcomeName">Reader</span>!</h1>
+
+                <p>
+                    Every book opens a new door. Continue your reading
+                    journey and discover something wonderful today.
+                </p>
+
+                <a href="books.html" class="primary-button">
+                    Explore Books <span>→</span>
+                </a>
+            </div>
+
+            <div class="welcome-image"></div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon green">▤</div>
+                <div>
+                    <p>Total Books</p>
+                    <h2 id="totalBooks">--</h2>
+                    <span>Books in library</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon gold">✓</div>
+                <div>
+                    <p>Available Books</p>
+                    <h2 id="availableBooks">--</h2>
+                    <span>Ready to issue</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▣</div>
+                <div>
+                    <p>My Issued Books</p>
+                    <h2 id="issuedBooks">--</h2>
+                    <span>Currently issued</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- BOOKS SECTION -->
+        <section class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DISCOVER SOMETHING NEW</span>
+                    <h2>Recently Added Books</h2>
+                    <p>Explore books available in your library.</p>
+                </div>
+
+                <a href="books.html" class="text-link">
+                    View All Books →
+                </a>
+            </div>
+
+            <div id="booksContainer" class="books-grid">
+
+                <div class="loading-message">
+                    Loading books...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK LINKS -->
+        <section class="quick-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR LIBRARY</span>
+                    <h2>Quick Access</h2>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+
+                <a href="books.html" class="quick-card">
+                    <div class="quick-icon">▤</div>
+                    <div>
+                        <h3>Explore Books</h3>
+                        <p>Find your next favourite book.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="my-issues.html" class="quick-card">
+                    <div class="quick-icon">▣</div>
+                    <div>
+                        <h3>My Issues</h3>
+                        <p>Check your issued books.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+                <a href="profile.html" class="quick-card">
+                    <div class="quick-icon">◉</div>
+                    <div>
+                        <h3>My Profile</h3>
+                        <p>View your account details.</p>
+                    </div>
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 BookNext. Made for every reader.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="../js/config/api.js"></script>
+<script src="../js/user/dashboard.js"></script>
+
+</body>
+</html>

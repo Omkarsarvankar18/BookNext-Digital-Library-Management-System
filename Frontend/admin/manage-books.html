@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books | BookNext</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/manage-books.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="admin-brand">
+            <i class="fa-solid fa-book-open"></i>
+            <span>BookNext</span>
+        </a>
+
+        <div class="sidebar-section-label">ADMIN PANEL</div>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="manage-books.html" class="active">
+                <i class="fa-solid fa-book"></i>
+                <span>Manage Books</span>
+            </a>
+
+            <a href="manage-users.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Manage Users</span>
+            </a>
+
+            <a href="manage-issues.html">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Manage Issues</span>
+            </a>
+
+            <a href="manage-categories.html">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categories</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-user">
+                <div class="admin-avatar" id="adminAvatar">A</div>
+                <div class="admin-user-details">
+                    <strong id="adminName">Administrator</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button id="logoutButton" class="admin-logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="manage-header">
+            <div>
+                <p class="admin-eyebrow">LIBRARY MANAGEMENT</p>
+                <h1>Manage Books</h1>
+                <p>Add, update, delete and organize your library inventory.</p>
+            </div>
+
+            <button class="add-book-button" id="addBookButton">
+                <i class="fa-solid fa-plus"></i>
+                Add New Book
+            </button>
+        </header>
+
+        <section class="book-summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-icon green">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <div>
+                    <span>Total Titles</span>
+                    <h2 id="totalTitles">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon gold">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <div>
+                    <span>Total Copies</span>
+                    <h2 id="totalCopies">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon blue">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <span>Available Copies</span>
+                    <h2 id="availableCopies">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <span>Out of Stock Titles</span>
+                    <h2 id="outOfStock">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="books-management-card">
+
+            <div class="books-toolbar">
+                <div>
+                    <h2>Library Inventory</h2>
+                    <p>All books available in your library</p>
+                </div>
+
+                <div class="book-filters">
+                    <div class="book-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="bookSearch"
+                               placeholder="Search title, author or ISBN...">
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+
+                    <select id="availabilityFilter">
+                        <option value="">All Availability</option>
+                        <option value="available">Available</option>
+                        <option value="unavailable">Out of Stock</option>
+                    </select>
+
+                    <button id="refreshBooks" class="refresh-books-button"
+                            title="Refresh">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="inventory-table-wrapper">
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>BOOK DETAILS</th>
+                            <th>CATEGORY</th>
+                            <th>ISBN</th>
+                            <th>TOTAL</th>
+                            <th>AVAILABLE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="booksTableBody">
+                        <tr>
+                            <td colspan="7" class="table-message">
+                                Loading books...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="inventory-mobile" id="mobileBooksList"></div>
+
+            <div class="inventory-footer">
+                <span id="bookCount">Showing 0 books</span>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Add/Edit Book Modal -->
+
+<div class="book-modal-overlay" id="bookModal">
+    <div class="book-modal">
+
+        <div class="modal-heading">
+            <div>
+                <p>BOOK INVENTORY</p>
+                <h2 id="modalTitle">Add New Book</h2>
+            </div>
+
+            <button type="button" id="closeModal" class="close-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="bookForm">
+
+            <input type="hidden" id="bookId">
+
+            <div class="form-group">
+                <label for="title">Book Title *</label>
+                <input type="text" id="title" required maxlength="200"
+                       placeholder="Enter book title">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input type="text" id="author" required maxlength="150"
+                           placeholder="Author name">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <input type="text" id="category" required maxlength="100"
+                           placeholder="e.g. Fiction">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="isbn">ISBN *</label>
+                <input type="text" id="isbn" required maxlength="30"
+                       placeholder="Enter ISBN">
+            </div>
+
+            <div class="form-group">
+                <label for="coverImageUrl">Book Cover Image URL</label>
+                <input
+                    type="url"
+                    id="coverImageUrl"
+                    class="book-cover-url-input"
+                    placeholder="https://example.com/book-cover.jpg"
+                >
+
+                <div class="book-cover-preview-wrapper">
+                    <img
+                        id="bookCoverPreview"
+                        src=""
+                        alt="Book cover preview"
+                    >
+                    <p id="coverPreviewMessage">
+                        Paste an image URL to preview the book cover.
+                    </p>
+                </div>
+
+                <small class="cover-help-text">
+                    Paste a publicly accessible image URL. No file upload is required.
+                </small>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="quantity">Total Quantity *</label>
+                    <input type="number" id="quantity" required min="0"
+                           step="1" placeholder="Total copies">
+                </div>
+
+                <div class="form-group">
+                    <label for="availableQuantity">Available Quantity *</label>
+                    <input type="number" id="availableQuantity" required
+                           min="0" step="1" placeholder="Available copies">
+                </div>
+
+            </div>
+
+            <p class="form-note">
+                Available quantity cannot exceed total quantity.
+            </p>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelModal" class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-book-button" id="saveBookButton">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Book
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="admin-toast" id="bookToast"></div>
+
+<script src="../js/config/api.js"></script>
+<script src="../js/admin/manage-books.js"></script>
+
+</body>
+</html>

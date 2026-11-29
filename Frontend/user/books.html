@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Books | BookNext</title>
+
+    <link rel="stylesheet" href="../css/user.css">
+    <link rel="stylesheet" href="../css/books.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="../index.html" class="brand">
+            Book<span>Next</span>.
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="books.html" class="nav-link active">
+                <span>▤</span> Explore Books
+            </a>
+
+            <a href="my-issues.html" class="nav-link">
+                <span>▣</span> My Issues
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                <span>◉</span> My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                <span>✦</span>
+                <p>Keep reading. Keep growing.</p>
+            </div>
+
+            <button class="logout-button" onclick="logout()">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div>
+                <p class="topbar-label">BOOKNEXT LIBRARY</p>
+                <h2>Explore Books</h2>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-avatar" id="userAvatar">U</div>
+
+                <div class="user-details">
+                    <strong id="topUserName">Reader</strong>
+                    <span>Member</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="books-hero">
+
+            <div>
+                <span class="eyebrow">A WORLD OF KNOWLEDGE</span>
+
+                <h1>Find Your Next <span>Favourite Book.</span></h1>
+
+                <p>
+                    Explore our collection, discover new authors,
+                    and find the perfect book for your next reading adventure.
+                </p>
+            </div>
+
+            <div class="books-hero-decoration">BOOKS</div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <section class="book-search-section">
+
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by title, author or ISBN..."
+                    autocomplete="off"
+                >
+
+                <button id="clearSearch" class="clear-search" type="button">
+                    Clear
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FILTERS -->
+        <section class="book-filter-section">
+
+            <div>
+                <span class="eyebrow">BROWSE COLLECTION</span>
+                <h2>Explore Our Library</h2>
+            </div>
+
+            <div class="filter-controls">
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                </select>
+
+                <select id="availabilityFilter">
+                    <option value="all">All Books</option>
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section class="book-results-section">
+
+            <div class="results-heading">
+                <p id="resultsCount">Loading books...</p>
+
+                <button type="button" id="resetFilters">
+                    Reset Filters
+                </button>
+            </div>
+
+            <div id="booksGrid" class="explore-books-grid">
+
+                <div class="books-loading">
+                    Loading books from BookNext library...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOK DETAILS MODAL -->
+        <div class="book-modal" id="bookModal">
+
+            <div class="book-modal-content">
+
+                <button class="modal-close" id="closeModal">
+                    ×
+                </button>
+
+                <div id="modalBookContent"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTIFICATION -->
+        <div id="bookToast" class="book-toast"></div>
+
+
+        <footer class="dashboard-footer">
+            © 2026 BookNext. Made for every reader.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="../js/config/api.js"></script>
+<script src="../js/user/books.js"></script>
+
+</body>
+</html>

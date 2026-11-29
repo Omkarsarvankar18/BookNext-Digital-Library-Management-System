@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Issues | BookNext</title>
+
+    <link rel="stylesheet" href="../css/user.css">
+    <link rel="stylesheet" href="../css/issues.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="../index.html" class="brand">
+            Book<span>Next</span>.
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="books.html" class="nav-link">
+                <span>▤</span> Explore Books
+            </a>
+
+            <a href="my-issues.html" class="nav-link active">
+                <span>▣</span> My Issues
+            </a>
+
+            <a href="profile.html" class="nav-link">
+                <span>◉</span> My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                <span>✦</span>
+                <p>Keep reading. Keep growing.</p>
+            </div>
+
+            <button class="logout-button" onclick="logout()">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div>
+                <p class="topbar-label">BOOKNEXT LIBRARY</p>
+                <h2>My Issues</h2>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-avatar" id="userAvatar">U</div>
+
+                <div class="user-details">
+                    <strong id="topUserName">Reader</strong>
+                    <span>Member</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="issues-hero">
+
+            <span class="eyebrow">YOUR READING ACTIVITY</span>
+
+            <h1>My <span>Issued Books.</span></h1>
+
+            <p>
+                Keep track of the books you've borrowed from BookNext.
+                Check your issue history and stay updated on your reading journey.
+            </p>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="issue-stats">
+
+            <div class="issue-stat-card">
+                <div class="issue-stat-icon">▣</div>
+                <div>
+                    <p>Total Issues</p>
+                    <h2 id="totalIssues">--</h2>
+                </div>
+            </div>
+
+            <div class="issue-stat-card">
+                <div class="issue-stat-icon active-icon">◷</div>
+                <div>
+                    <p>Currently Issued</p>
+                    <h2 id="activeIssues">--</h2>
+                </div>
+            </div>
+
+            <div class="issue-stat-card">
+                <div class="issue-stat-icon returned-icon">✓</div>
+                <div>
+                    <p>Returned Books</p>
+                    <h2 id="returnedIssues">--</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ISSUE HISTORY -->
+        <section class="issues-section">
+
+            <div class="issues-heading">
+
+                <div>
+                    <span class="eyebrow">BORROWING HISTORY</span>
+                    <h2>My Book Records</h2>
+                    <p>All your current and previous book issues.</p>
+                </div>
+
+                <button id="refreshIssues" class="refresh-button" type="button">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- FILTER -->
+            <div class="issues-toolbar">
+
+                <input
+                    type="text"
+                    id="issueSearch"
+                    placeholder="Search by book title..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="active">Issued</option>
+                    <option value="returned">Returned</option>
+                    <option value="overdue">Overdue</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="issues-table-wrapper">
+
+                <table class="issues-table">
+
+                    <thead>
+                        <tr>
+                            <th>BOOK DETAILS</th>
+                            <th>ISSUE DATE</th>
+                            <th>RETURN / DUE DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="issuesTableBody">
+
+                        <tr>
+                            <td colspan="5" class="table-message">
+                                Loading your issue records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="issues-mobile-list" id="issuesMobileList"></div>
+
+        </section>
+
+
+        <!-- TOAST -->
+        <div class="issue-toast" id="issueToast"></div>
+
+
+        <footer class="dashboard-footer">
+            © 2026 BookNext. Made for every reader.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="../js/config/api.js"></script>
+<script src="../js/user/my-issues.js"></script>
+
+</body>
+</html>

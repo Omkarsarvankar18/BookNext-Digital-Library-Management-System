@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | BookNext</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/user.css">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout user-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar user-sidebar" id="sidebar">
+
+        <a href="../index.html" class="brand user-brand">
+            <i class="fa-solid fa-book-open"></i>
+            BookNext
+        </a>
+
+        <div class="sidebar-label user-sidebar-label">
+            MY LIBRARY
+        </div>
+
+        <nav class="sidebar-nav user-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span><i class="fa-solid fa-house"></i></span>
+                Dashboard
+            </a>
+
+            <a href="books.html" class="nav-link">
+                <span><i class="fa-solid fa-book"></i></span>
+                Explore Books
+            </a>
+
+            <a href="my-issues.html" class="nav-link">
+                <span><i class="fa-solid fa-book-bookmark"></i></span>
+                My Issues
+            </a>
+
+            <a href="profile.html" class="nav-link active">
+                <span><i class="fa-solid fa-user"></i></span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom user-sidebar-bottom">
+
+            <div class="user-sidebar-account">
+
+                <div class="user-sidebar-avatar" id="sidebarAvatar">
+                    U
+                </div>
+
+                <div class="user-sidebar-details">
+                    <strong id="sidebarName">User</strong>
+                    <small>Library Member</small>
+                </div>
+
+            </div>
+
+            <button class="logout-button user-logout" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN PROFILE CONTENT -->
+
+    <main class="profile-main">
+
+        <!-- MOBILE HEADER -->
+
+        <div class="user-mobile-header">
+
+            <button id="menuToggle" class="menu-toggle" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <a href="../index.html" class="mobile-brand">
+                <i class="fa-solid fa-book-open"></i>
+                BookNext
+            </a>
+
+        </div>
+
+        <!-- PROFILE HEADER -->
+
+        <header class="profile-header">
+
+            <div>
+                <span class="profile-eyebrow">YOUR ACCOUNT</span>
+
+                <h1>My Profile</h1>
+
+                <p>Manage your personal information and library account.</p>
+            </div>
+
+            <a href="books.html" class="browse-button">
+                <i class="fa-solid fa-book-open"></i>
+                Explore Books
+            </a>
+
+        </header>
+
+        <!-- WELCOME SECTION -->
+
+        <section class="profile-welcome">
+
+            <div class="welcome-avatar" id="profileAvatar">U</div>
+
+            <div class="welcome-details">
+                <span>WELCOME TO BOOKNEXT</span>
+                <h2 id="welcomeName">Library Member</h2>
+                <p id="welcomeEmail">user@example.com</p>
+            </div>
+
+            <div class="member-badge">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="welcomeRole">USER ACCOUNT</span>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="profile-stats">
+
+            <article class="profile-stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <span>Total Issues</span>
+                    <h3 id="totalIssues">0</h3>
+                </div>
+            </article>
+
+            <article class="profile-stat-card">
+                <div class="stat-icon active-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <div>
+                    <span>Currently Borrowed</span>
+                    <h3 id="activeIssues">0</h3>
+                </div>
+            </article>
+
+            <article class="profile-stat-card">
+                <div class="stat-icon returned-icon">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <div>
+                    <span>Returned Books</span>
+                    <h3 id="returnedIssues">0</h3>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- PROFILE CONTENT -->
+
+        <section class="profile-content-grid">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <article class="profile-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Your registered account details</p>
+                    </div>
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+
+                <div class="profile-information">
+
+                    <div class="information-item">
+                        <div class="information-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <span>Full Name</span>
+                            <strong id="profileName">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="information-item">
+                        <div class="information-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span>Email Address</span>
+                            <strong id="profileEmail">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="information-item">
+                        <div class="information-icon">
+                            <i class="fa-solid fa-fingerprint"></i>
+                        </div>
+                        <div>
+                            <span>User ID</span>
+                            <strong id="profileId">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="information-item">
+                        <div class="information-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <span>Account Role</span>
+                            <strong id="profileRole">USER</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- ACCOUNT SETTINGS -->
+
+            <article class="profile-card account-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Account Settings</h2>
+                        <p>Manage your BookNext session</p>
+                    </div>
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+
+                <div class="account-setting">
+
+                    <div class="setting-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <div class="setting-details">
+                        <strong>Account Security</strong>
+                        <p>Your account is protected by authentication.</p>
+                    </div>
+
+                    <span class="security-status">Protected</span>
+
+                </div>
+
+                <div class="account-setting">
+
+                    <div class="setting-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div class="setting-details">
+                        <strong>Session Status</strong>
+                        <p>You are currently signed in to BookNext.</p>
+                    </div>
+
+                    <span class="security-status">Active</span>
+
+                </div>
+
+                <div class="account-setting">
+
+                    <div class="setting-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+
+                    <div class="setting-details">
+                        <strong>Library Access</strong>
+                        <p>Explore and issue books from the library.</p>
+                    </div>
+
+                    <span class="security-status">Enabled</span>
+
+                </div>
+
+                <button class="profile-logout-button" id="profileLogoutButton">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout from Account
+                </button>
+
+            </article>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="profile-footer">
+            <p>Made for readers, powered by <strong>BookNext</strong>.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- TOAST -->
+
+<div class="profile-toast" id="profileToast"></div>
+
+<!-- SCRIPTS -->
+
+<script src="../js/config/api.js"></script>
+<script src="../js/user/profile.js"></script>
+
+</body>
+</html>

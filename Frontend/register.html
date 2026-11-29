@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | BookNext</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <section class="auth-visual">
+
+        <a href="index.html" class="auth-brand">
+            Book<span>Next</span>.
+        </a>
+
+        <div class="auth-visual-content">
+            <small>START YOUR READING JOURNEY</small>
+
+            <h1>Every great adventure begins with a book.</h1>
+
+            <p>
+                Create your BookNext account and explore a world
+                of knowledge, imagination, and discovery.
+            </p>
+        </div>
+
+        <div class="auth-footer">
+            © 2026 BookNext. All rights reserved.
+        </div>
+
+    </section>
+
+
+    <section class="auth-form-section">
+
+        <div class="auth-container">
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+            <h2 class="auth-heading">Create Account</h2>
+
+            <p class="auth-subheading">
+                Join BookNext and discover your next favourite book.
+            </p>
+
+            <div id="authMessage" class="auth-message"></div>
+
+            <form id="registerForm" class="auth-form">
+
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="js/config/api.js"></script>
+<script src="js/common/auth.js"></script>
+
+</body>
+</html>

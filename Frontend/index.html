@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookNext | Discover Your Next Favourite Book</title>
+    <meta name="description" content="Discover, explore and borrow your next favourite book with BookNext, your digital library.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">📚</span>
+                <span>Book<span class="logo-highlight">Next</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#books">Explore Books</a>
+                <a href="#categories">Categories</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="nav-login">Login</a>
+                <a href="register.html" class="btn btn-primary nav-register">Get Started</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        YOUR DIGITAL LIBRARY
+                    </span>
+
+                    <h1>
+                        Every Book Has
+                        <span class="highlight-text">A New Story.</span>
+                        Find Yours.
+                    </h1>
+
+                    <p class="hero-description">
+                        Explore a world of knowledge, discover inspiring stories
+                        and find your next favourite book. Your reading journey
+                        starts here.
+                    </p>
+
+                    <form class="hero-search" id="searchForm">
+                        <span class="search-icon">⌕</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search books by title or author..."
+                            autocomplete="off"
+                        >
+                        <button type="submit">Search</button>
+                    </form>
+
+                    <div class="hero-actions">
+                        <a href="#books" class="btn btn-primary">
+                            Explore Books <span>→</span>
+                        </a>
+
+                        <a href="#how-it-works" class="btn btn-outline">
+                            How It Works
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <div class="trust-avatars">
+                            <span>R</span>
+                            <span>A</span>
+                            <span>S</span>
+                            <span>M</span>
+                        </div>
+
+                        <div>
+                            <strong>A world of books awaits</strong>
+                            <small>Start your reading journey today</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <div class="hero-image-wrapper">
+                        <img
+                            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000&q=85"
+                            alt="Beautiful library filled with books"
+                        >
+
+                        <div class="image-overlay"></div>
+
+                        <div class="floating-card floating-card-top">
+                            <span class="floating-icon">✦</span>
+                            <div>
+                                <strong>Discover More</strong>
+                                <small>One page at a time</small>
+                            </div>
+                        </div>
+
+                        <div class="floating-card floating-card-bottom">
+                            <span class="floating-book-icon">📖</span>
+                            <div>
+                                <strong>Your Next Chapter</strong>
+                                <small>Begins with BookNext</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-decoration decoration-one"></div>
+                    <div class="hero-decoration decoration-two"></div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>SCROLL TO DISCOVER</span>
+                <span class="scroll-line"></span>
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED BOOKS -->
+        <section class="books-section section-padding" id="books">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">THE READING COLLECTION</span>
+                        <h2>Books Worth <span class="highlight-text">Discovering.</span></h2>
+                        <p>Find inspiration, knowledge and stories waiting to be explored.</p>
+                    </div>
+
+                    <a href="login.html" class="text-link">
+                        Explore Library <span>→</span>
+                    </a>
+
+                </div>
+
+
+                <div class="book-filter-bar">
+
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-category="All">All Books</button>
+                        <button class="filter-btn" data-category="Fiction">Fiction</button>
+                        <button class="filter-btn" data-category="Programming">Programming</button>
+                        <button class="filter-btn" data-category="Self-Help">Self-Help</button>
+                        <button class="filter-btn" data-category="Finance">Finance</button>
+                    </div>
+
+                    <span class="book-count" id="bookCount">6 Books</span>
+
+                </div>
+
+
+                <div class="carousel-wrapper">
+
+                    <div class="book-track" id="bookTrack">
+
+                        <!-- Books are inserted by landing.js -->
+
+                    </div>
+
+                </div>
+
+                <p class="carousel-hint">
+                    <span>←</span> Discover more books <span>→</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories-section section-padding" id="categories">
+
+            <div class="section-container">
+
+                <div class="section-heading centered-heading">
+
+                    <span class="eyebrow">EXPLORE YOUR INTERESTS</span>
+
+                    <h2>
+                        Find Your <span class="highlight-text">Reading World.</span>
+                    </h2>
+
+                    <p>
+                        From timeless fiction to practical knowledge,
+                        explore books that match your interests.
+                    </p>
+
+                </div>
+
+            <div class="category-grid">
+
+          <button class="category-card" data-category="Fiction">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&q=85"
+             alt="Fiction books">
+        <div class="category-overlay">
+            <span class="category-label">01 / STORIES</span>
+            <h3>Fiction</h3>
+            <p>Stories that take you elsewhere.</p>
+            <span class="category-arrow">↗</span>
+        </div>
+    </button>
+
+    <button class="category-card" data-category="Programming">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700&q=85"
+             alt="Programming and coding">
+        <div class="category-overlay">
+            <span class="category-label">02 / TECHNOLOGY</span>
+            <h3>Programming</h3>
+            <p>Learn, build and innovate.</p>
+            <span class="category-arrow">↗</span>
+        </div>
+    </button>
+
+    <button class="category-card" data-category="Self-Help">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700&q=85"
+             alt="Nature and personal growth">
+        <div class="category-overlay">
+            <span class="category-label">03 / PERSONAL GROWTH</span>
+            <h3>Self-Help</h3>
+            <p>Grow into your best self.</p>
+            <span class="category-arrow">↗</span>
+        </div>
+    </button>
+
+    <button class="category-card" data-category="Finance">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=85"
+             alt="Finance and business">
+        <div class="category-overlay">
+            <span class="category-label">04 / BUSINESS</span>
+            <h3>Finance</h3>
+            <p>Build your financial knowledge.</p>
+            <span class="category-arrow">↗</span>
+        </div>
+    </button>
+
+    <button class="category-card" data-category="Science">
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&q=85"
+             alt="Science laboratory">
+        <div class="category-overlay">
+            <span class="category-label">05 / DISCOVERY</span>
+            <h3>Science</h3>
+            <p>Explore the wonders of science.</p>
+            <span class="category-arrow">↗</span>
+        </div>
+    </button>
+
+    <button class="category-card" data-category="History">
+        <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=700&q=85"
+             alt="Historical architecture">
+        <div class="category-overlay">
+            <span class="category-label">06 / THE PAST</span>
+            <h3>History</h3>
+            <p>Discover stories from the past.</p>
+            <span class="category-arrow">↗</span>
+        </div>
+    </button>
+
+        </div>
+                    
+                        
+
+            
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="how-section section-padding" id="how-it-works">
+
+            <div class="section-container">
+
+                <div class="section-heading centered-heading">
+
+                    <span class="eyebrow">SIMPLE & CONVENIENT</span>
+
+                    <h2>
+                        Your Next Book Is <span class="highlight-text">Three Steps Away.</span>
+                    </h2>
+
+                    <p>
+                        Getting started with BookNext is simple.
+                        Discover books and enjoy a smooth borrowing experience.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+
+                        <div class="step-number">01</div>
+                        <div class="step-icon">🔍</div>
+
+                        <h3>Discover Books</h3>
+
+                        <p>
+                            Browse our library and search for books
+                            based on your interests.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step-connector">→</div>
+
+
+                    <div class="step-card">
+
+                        <div class="step-number">02</div>
+                        <div class="step-icon">📚</div>
+
+                        <h3>Issue Your Book</h3>
+
+                        <p>
+                            Select an available book and request
+                            to borrow it through your account.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step-connector">→</div>
+
+
+                    <div class="step-card">
+
+                        <div class="step-number">03</div>
+                        <div class="step-icon">✨</div>
+
+                        <h3>Enjoy Reading</h3>
+
+                        <p>
+                            Track your issued books and return
+                            them when you are finished.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about-section section-padding" id="about">
+
+            <div class="section-container about-container">
+
+                <div class="about-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1000&q=85"
+                        alt="Books arranged on a library shelf"
+                    >
+
+                    <div class="about-image-label">
+                        <span>✦</span>
+                        A SPACE FOR EVERY READER
+                    </div>
+
+                </div>
+
+
+                <div class="about-content">
+
+                    <span class="eyebrow">ABOUT BOOKNEXT</span>
+
+                    <h2>
+                        More Than Books.
+                        <span class="highlight-text">A World of Possibilities.</span>
+                    </h2>
+
+                    <p>
+                        BookNext is a digital library platform designed
+                        to make discovering and borrowing books simple.
+                    </p>
+
+                    <p>
+                        Whether you want to learn a new skill, explore
+                        an exciting story or expand your knowledge,
+                        BookNext helps you find your next read.
+                    </p>
+
+                    <div class="about-points">
+
+                        <div>
+                            <span>✓</span>
+                            Easy book discovery
+                        </div>
+
+                        <div>
+                            <span>✓</span>
+                            Convenient book borrowing
+                        </div>
+
+                        <div>
+                            <span>✓</span>
+                            Manage your reading activity
+                        </div>
+
+                    </div>
+
+                    <a href="register.html" class="btn btn-primary">
+                        Join BookNext <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+        <section class="cta-section">
+
+            <div class="cta-container">
+
+                <div class="cta-decoration">✦</div>
+
+                <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+
+                <h2>
+                    Ready to Find Your
+                    <span>Next Favourite Book?</span>
+                </h2>
+
+                <p>
+                    Join BookNext and make every reading moment count.
+                </p>
+
+                <a href="register.html" class="btn btn-light">
+                    Create Your Account <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="section-container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="#home" class="logo footer-logo">
+                        <span class="logo-icon">📚</span>
+                        <span>Book<span class="logo-highlight">Next</span></span>
+                    </a>
+
+                    <p>
+                        Discover new stories, explore knowledge
+                        and find your next favourite book.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <a href="#home">Home</a>
+                    <a href="#books">Featured Books</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#about">About Us</a>
+                </div>
+
+
+                <div class="footer-column">
+                    <h4>Account</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                </div>
+
+
+                <div class="footer-column">
+                    <h4>Discover More</h4>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#books">Our Collection</a>
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>© <span id="currentYear"></span> BookNext. All rights reserved.</p>
+
+                <p>Made with <span class="heart">♥</span> for book lovers.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOK DETAILS MODAL -->
+    <div class="modal" id="bookModal">
+
+        <div class="modal-content">
+
+            <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+
+            <div id="modalBookContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST MESSAGE -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="js/common/landing.js"></script>
+
+</body>
+</html>
