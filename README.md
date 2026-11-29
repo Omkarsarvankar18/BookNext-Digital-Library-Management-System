@@ -169,7 +169,7 @@ The main objective of BookNext is to digitize traditional library operations by 
 **Omkar Sarvankar**
 
 - GitHub: [Omkarsarvankar18](https://github.com/Omkarsarvankar18)
-- LinkedIn: [LinkedIn Profile](YOUR_LINKEDIN_PROFILE_URL)
+- LinkedIn: [LinkedIn Profile](https://www.linkedin.com/in/omkar-sarvankar-24b151323/)
 
 ---
 
