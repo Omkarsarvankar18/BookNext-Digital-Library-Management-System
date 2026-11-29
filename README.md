@@ -139,20 +139,19 @@ http://127.0.0.1:5500
 - Authenticated requests using Bearer tokens.
 
 ## 📸 Application Screenshots
+## Screenshots
 
-Add your project screenshots in a `screenshots` folder and display them here.
+### Homepage
+![Homepage](./screenshots/homepage.png)
 
-Example:
+### User Dashboard
+![User Dashboard](./screenshots/user-dashboard.png)
 
-```markdown
-![Home Page](screenshots/homepage.png)
+### Explore Books
+![Explore Books](./screenshots/explore-books.png)
 
-![User Dashboard](screenshots/user-dashboard.png)
-
-![Admin Dashboard](screenshots/admin-dashboard.png)
-
-![Explore Books](screenshots/explore-books.png)
-```
+### Admin Dashboard
+![Admin Dashboard](./screenshots/admin-dashboard.png)
 
 ## 🎯 Project Objective
 
