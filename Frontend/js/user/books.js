@@ -477,13 +477,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const bookId = selectedBook.id;
 
-        const confirmIssue = window.confirm(
-            `Do you want to issue "${selectedBook.title}"?`
-        );
-
-        if (!confirmIssue) return;
-
         try {
+
+            // Confirmation popup removed.
+            // Book issue request will be sent directly.
 
             issueButton.disabled = true;
             issueButton.textContent = "Processing...";
