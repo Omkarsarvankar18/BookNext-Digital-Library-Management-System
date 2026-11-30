@@ -34,13 +34,14 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // CORS configuration
+    // CORS configuration for local and production frontend
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(List.of(
+                "https://booknest-digital-library-management.netlify.app",
                 "http://localhost:5500",
                 "http://127.0.0.1:5500"
         ));
@@ -49,14 +50,12 @@ public class SecurityConfig {
                 "GET",
                 "POST",
                 "PUT",
+                "PATCH",
                 "DELETE",
                 "OPTIONS"
         ));
 
-        configuration.setAllowedHeaders(List.of(
-                "Authorization",
-                "Content-Type"
-        ));
+        configuration.setAllowedHeaders(List.of("*"));
 
         configuration.setAllowCredentials(true);
 
@@ -83,6 +82,9 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
+
+                    // Allow browser preflight requests
+                    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                     // Public endpoints
                     .requestMatchers(
